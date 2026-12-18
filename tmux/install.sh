@@ -384,6 +384,11 @@ setup_tmux_symlink() {
 
   print_success "Found tmux config at: $TMUX_CONFIG_SOURCE"
 
+  # alert-bell hook in tmux.conf calls ~/.config/tmux/bell-notify.sh
+  mkdir -p "$HOME/.config/tmux"
+  ln -sfn "$DOTFILES_DIR/tmux/bell-notify.sh" "$HOME/.config/tmux/bell-notify.sh"
+  print_success "Linked ~/.config/tmux/bell-notify.sh"
+
   # Handle existing tmux.conf
   if [ -e "$TMUX_CONF" ]; then
     if [ -L "$TMUX_CONF" ]; then
